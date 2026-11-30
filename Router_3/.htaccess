@@ -1,0 +1,16 @@
+# Permite reescribir las peticiones URL
+RewriteEngine On
+RewriteBase /MVC/Router_3/
+
+
+# Si no es archivo real
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Si no es carpeta real
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todo a index.php
+RewriteRule ^ index.php [QSA,L]
+
+
+
