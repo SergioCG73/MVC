@@ -7,10 +7,11 @@ Route::get("/", function() {
 });
 
 Route::get("/contact", function() {
-    echo "Hola desdde la página contactos";
+    echo "Hola desde la página contactos";
 });
 
 Route::get("/about", function() {
     echo "Hola desde la página about";
 });
 
+Route::dispatch();
