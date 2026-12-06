@@ -1,4 +1,5 @@
 <?php
+//Ejecutar desde la terminal desde la raiz del proyecto con php test.php
 
 require __DIR__ . '/autoload.php';
 
