@@ -1,0 +1,27 @@
+body {
+    font-family: sans-serif;
+    margin: 24px;
+}
+
+h1 {
+    color: #1e3a8a;
+}
+
+.equipos {
+    display: flex;
+    gap: 24px;
+}
+
+.tarjeta {
+    width: 160px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    text-align: center;
+    background: #fff;
+}
+
+.tarjeta svg {
+    width: 120px;
+    height: 140px;
+}

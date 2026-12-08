@@ -17,4 +17,6 @@ Route::get("/productos/:slug", function($slug) {
     echo "El producto es: " .  $slug;
 });
 
+Route::get("/api/mezcladores", [HomeController::class, "mezcladores"]);
+
 Route::dispatch();

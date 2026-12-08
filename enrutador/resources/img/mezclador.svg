@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" class="equipo-svg">
+    <rect x="45" y="4"  width="30" height="20" rx="3" fill="#888"/>
+    <rect x="25" y="28" width="70" height="100" rx="8" fill="#dbeafe"
+          stroke="#333" stroke-width="2"/>
+    <line x1="60" y1="28" x2="60" y2="108" stroke="#333" stroke-width="3"/>
+    <rect x="40" y="104" width="40" height="6" fill="#333"/>
+    <circle cx="100" cy="18" r="9" fill="__LED__" stroke="#222" stroke-width="2"/>
+</svg>

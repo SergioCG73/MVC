@@ -3,7 +3,7 @@
 
 require __DIR__ . '/autoload.php';
 
-use app\Models\Conexion;
+use config\Conexion;
 
 try {
     $conexion = new Conexion();

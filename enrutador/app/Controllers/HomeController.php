@@ -2,15 +2,22 @@
 
 namespace app\Controllers;
 
+use app\Models\Equipo;
 
 class HomeController extends Controller
 {
 
     public function index()
     {
-        return $this->view("home", [
-            "title" => "Home",
-            "description" => "Descripción"
-        ]);
+        $equipos = (new Equipo())->forType("MEZCLADOR");
+        return $this->view("home");
     }
-} 
+
+    public function mezcladores() {
+        return (new Equipo())->forType("MEZCLADOR");
+    }    
+
+    
+    
+}
+

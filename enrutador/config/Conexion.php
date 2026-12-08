@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Models;
+namespace config;
 
 use mysqli;
 use mysqli_sql_exception;
