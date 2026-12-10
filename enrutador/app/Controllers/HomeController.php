@@ -17,7 +17,10 @@ class HomeController extends Controller
         return (new Equipo())->forType("MEZCLADOR");
     }    
 
-    
+    public function pacs($id) {
+        //echo json_encode(["TEXTO" => "HomeController.php"]); exit;
+        return $this->view("pacs", ["id" => $id]);
+    }    
     
 }
 

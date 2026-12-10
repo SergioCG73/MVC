@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <h1>Fabricación P18</h1>
+    <h1>Home</h1>
     <div class="equipos" id="equipos"></div>
 </body>
 
