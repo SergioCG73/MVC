@@ -11,7 +11,6 @@
 
 <body>
     <h1>Formulario PACS</h1>
-
      <form id="formulario" data-id="<?= htmlspecialchars($id) ?>">
         <div id="pesos_mezclador" class="mezclador">
             <fieldset>
@@ -61,9 +60,13 @@
 
     </form>
     <div id="botonera">
+        <button type="button" id="btnRegresar" class="boton-regresar">
+            Home
+        </button>
+
         <button type="submit" id="btnIniciarFabricacion" class="boton-guardar">
             Iniciar Fabricacion
-        </button>
+        </button>        
     </div>
 </body>
 

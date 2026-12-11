@@ -21,8 +21,14 @@ class HomeController extends Controller
 
     public function pacs($id)
     {
-        //echo json_encode(["TEXTO" => "HomeController.php"]); exit;
-        return $this->view("pacs", ["id" => $id]);
+        $equipo = (new Equipo())->find($id);
+
+        if (!$equipo) {
+            http_response_code(404);
+            return $this->view("pacs", ["id" => $id, "mezclador" => null]);
+        }
+
+        return $this->view("pacs", ["id" => $id, "mezclador" => $equipo]);
     }
 
     public function guardarPacs($id)
@@ -33,7 +39,8 @@ class HomeController extends Controller
 
         if (
             $kgHcl === false || $kgHcl === null || $kgHcl < 0 ||
-            $kgInicioMezclador === false || $kgInicioMezclador === null || $kgInicioMezclador < 0
+            $kgInicioMezclador === false || $kgInicioMezclador === null || $kgInicioMezclador < 0 ||
+            $kgHidrato === false || $kgHidrato === null || $kgHidrato < 0
         ) {
             http_response_code(422);
             return [
@@ -43,12 +50,22 @@ class HomeController extends Controller
         }
 
         try {
-            $nuevoId = (new Produccion())->crearMateriasPrimas($id, $kgInicioMezclador, $kgHcl, $kgHidrato);
+            $resultado = (new Produccion())->guardarMateriasPrimas(
+                $id,
+                $kgInicioMezclador,
+                $kgHcl,
+                $kgHidrato
+            );
         } catch (\Throwable $e) {
             http_response_code(500);
             return ["ok" => false, "error" => "No se pudo guardar la producción."];
         }
 
-        return ["ok" => true, "id" => $nuevoId];
+        return ["ok" => true, "id" => $resultado["id"], "accion" => $resultado["accion"]];
+    }
+
+    public function pacsActiva($id)
+    {
+        return ["produccion" => (new Produccion())->produccionActiva($id)];
     }
 }

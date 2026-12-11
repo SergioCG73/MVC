@@ -1,5 +1,5 @@
 const colores = {
-     OPERATIVO: '#22c55e',
+     OPERATIVO: '#808080',
     AVERIDADO: '#ef4444',
     VACIO:     '#9ca3af',
     OCUPADO:   '#f59e0b',

@@ -24,7 +24,7 @@ class Equipo
     public function find(string $id): ?array
     {
         //$sql = "SELECT Equipo_id, NombreEquipo, Tipo, Estado, ProductoFabricado, Capacidad, Volumen, Características FROM equipos WHERE Equipo_id = ?";
-        $sql = "SELECT Equipo_id, NombreEquipo, Tipo FROM equipos WHERE Equipo_id = ?";
+        $sql = "SELECT Equipo_id, NombreEquipo, Tipo, Estado FROM equipos WHERE Equipo_id = ?";
         $stmt = $this->db->prepare($sql);
         $stmt->bind_param("s", $id);
         $stmt->execute();

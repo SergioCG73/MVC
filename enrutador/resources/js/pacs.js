@@ -3,10 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const kgHidrato = document.getElementById("kg_hidrato");
     const kgInicioMezclador = document.getElementById("kg_inicio_mezclador");
     const btnIniciarFabricacion = document.getElementById("btnIniciarFabricacion");
+    const btnRegresar = document.getElementById("btnRegresar");
     const formulario = document.getElementById("formulario");
     const idMezclador = formulario.dataset.id;
 
-    btnIniciarFabricacion.addEventListener("click", async (e) => {        
+    btnIniciarFabricacion.addEventListener("click", async (e) => {
         e.preventDefault();
 
         const kg_Inicio = Number(kgInicioMezclador.value);
@@ -39,12 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
                 window.location.href = "/";
             } else {
                 alert(resultado.error || "No se pudo guardar");
-            } 
-        } catch (error) {
-                console.error(error);
-                alert("Error de comunicación con el servidor");
             }
+        } catch (error) {
+            console.error(error);
+            alert("Error de comunicación con el servidor");
+        }
     })
 
+    btnRegresar.addEventListener("click", async (e) => {
+        e.preventDefault();
+        window.location.href = "/";
+    })
+
+    async function cargarProduccionActiva() {
+        try {
+            const resp = await fetch("/api/pacs/" + idMezclador);
+            const data = await resp.json();
+
+            if (data.produccion) {
+                kgInicioMezclador.value = data.produccion.peso_inicial_mezclador ?? "";
+                kgHcl.value = data.produccion.kg_hcl ?? "";
+                kgHidrato.value = data.produccion.kg_hidrato ?? "";
+                btnIniciarFabricacion.textContent = "Actualizar fabricación";
+            }
+        } catch (error) {
+            console.error("No se pudo cargar la producción activa", error);
+        }
+    }
+    cargarProduccionActiva();
 
 });
