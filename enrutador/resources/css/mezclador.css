@@ -13,6 +13,10 @@ h1 {
 }
 
 .tarjeta {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
     width: 160px;
     padding: 16px;
     border: 1px solid #ddd;
@@ -25,3 +29,4 @@ h1 {
     width: 120px;
     height: 140px;
 }
+

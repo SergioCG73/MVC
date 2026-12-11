@@ -15,10 +15,10 @@ async function cargarMezcladores() {
     equipos.forEach((equipo) => {
         const color = colores[equipo.Estado] ?? '#9ca3af';
         const svg = svgBase.replace('__LED__', color);
-
-        const tarjeta = document.createElement('div');
+        const tarjeta = document.createElement('a');
         tarjeta.className = 'tarjeta';
         tarjeta.innerHTML = svg + `<p>${equipo.NombreEquipo}</p>`;
+        tarjeta.href = '/pacs/' + equipo.Equipo_id;
         contenedor.appendChild(tarjeta);
     });
 }

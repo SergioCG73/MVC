@@ -19,6 +19,9 @@ Route::get("/productos/:slug", function($slug) {
 
 Route::get("/api/mezcladores", [HomeController::class, "mezcladores"]);
 
+Route::post("/pacs/:id", [HomeController::class, "guardarPacs"]);
+
 Route::get("/pacs/:id",  [HomeController::class, "pacs"]);
+
 
 Route::dispatch();
