@@ -33,12 +33,22 @@ class HomeController extends Controller
 
         if (
             $kgHcl === false || $kgHcl === null || $kgHcl < 0 ||
-            $kgHidrato === false || $kgHidrato === null || $kgHidrato < 0
-        ) {            
-            exit;
+            $kgInicioMezclador === false || $kgInicioMezclador === null || $kgInicioMezclador < 0
+        ) {
+            http_response_code(422);
+            return [
+                "ok" => false,
+                "error" => "Datos no válidos."
+            ];
         }
 
-        (new Produccion())->crearMateriasPrimas($id, $kgHcl, $kgHidrato, $kgInicioMezclador);
-        header("Location: /");
+        try {
+            $nuevoId = (new Produccion())->crearMateriasPrimas($id, $kgInicioMezclador, $kgHcl, $kgHidrato);
+        } catch (\Throwable $e) {
+            http_response_code(500);
+            return ["ok" => false, "error" => "No se pudo guardar la producción."];
+        }
+
+        return ["ok" => true, "id" => $nuevoId];
     }
 }
