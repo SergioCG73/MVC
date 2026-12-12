@@ -7,7 +7,7 @@ const colores = {
 
 async function cargarMezcladores() {
     const contenedor = document.getElementById("equipos");
-    const respuesta = await fetch("/api/mezcladores");
+    const respuesta = await fetch("/api/mezcladores");       //web.php -> Route::get("/api/mezcladores", [HomeController::class, "mezcladores"]);
     const equipos = await respuesta.json();
 
     const svgBase = await(await fetch("/resources/img/mezclador.svg")).text();
