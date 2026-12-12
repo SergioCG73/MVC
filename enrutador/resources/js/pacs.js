@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnRegresar = document.getElementById("btnRegresar");
     const formulario = document.getElementById("formulario");
     const idMezclador = formulario.dataset.id;
+    const leyendaMezclador = document.getElementById("leyenda_mezclador");    
+
+    leyendaMezclador.textContent = "Mezclador " + idMezclador;
 
     btnIniciarFabricacion.addEventListener("click", async (e) => {
         e.preventDefault();
@@ -29,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         datos.append("kg_hidrato", kg_Hidrato);
 
         try {
-            const respuesta = await fetch("/pacs/" + idMezclador, {
+            const respuesta = await fetch("/pacs/" + idMezclador, { //web.php -> Route::post("/pacs/:id", [HomeController::class, "guardarPacs"]);
                 method: "POST",
                 body: datos
             });
@@ -50,23 +53,24 @@ document.addEventListener("DOMContentLoaded", () => {
     btnRegresar.addEventListener("click", async (e) => {
         e.preventDefault();
         window.location.href = "/";
-    })
+    })    
 
     async function cargarProduccionActiva() {
         try {
-            const resp = await fetch("/api/pacs/" + idMezclador);
+            const resp = await fetch("/api/pacs/" + idMezclador);  //web.php -> Route::get("/api/pacs/:id", [HomeController::class, "pacsActiva"]);
             const data = await resp.json();
 
             if (data.produccion) {
-                kgInicioMezclador.value = data.produccion.peso_inicial_mezclador ?? "";
-                kgHcl.value = data.produccion.kg_hcl ?? "";
-                kgHidrato.value = data.produccion.kg_hidrato ?? "";
+                kgInicioMezclador.value = formatearMiles(data.produccion.peso_inicial_mezclador) ?? "";
+                kgHcl.value = formatearMiles(data.produccion.kg_hcl) ?? "";
+                kgHidrato.value = formatearMiles(data.produccion.kg_hidrato) ?? "";
                 btnIniciarFabricacion.textContent = "Actualizar fabricación";
             }
         } catch (error) {
             console.error("No se pudo cargar la producción activa", error);
         }
     }
+    
     cargarProduccionActiva();
 
 });
